@@ -1,14 +1,14 @@
-# The Agora
+# Lumora
 
 > Um espaço digital para pensar, descobrir e compartilhar.
 
 ## Sobre o projeto
 
-The Agora é uma plataforma social voltada à filosofia, cultura, conhecimento e desenvolvimento intelectual.
+Lumora é uma plataforma social voltada à filosofia, cultura, conhecimento e desenvolvimento intelectual.
 
 A proposta é criar um ambiente digital acolhedor onde pessoas possam compartilhar pensamentos, descobrir obras culturais e participar de discussões significativas.
 
-Diferentemente das redes sociais tradicionais, o projeto busca priorizar a qualidade das interações, não a popularidade dos usuários.
+Diferentemente das redes sociais tradicionais, Lumora busca priorizar a qualidade das interações, não a popularidade dos usuários.
 
 ## Funcionalidades planejadas
 
@@ -37,3 +37,4 @@ Em desenvolvimento — fase inicial de planejamento e estruturação.
 ## Objetivo
 
 Desenvolver uma plataforma funcional como projeto de aprendizado e portfólio, documentando todo o processo de desenvolvimento.
+
