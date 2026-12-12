@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lumora | Um espaço para pensar</title>
+
+    <style>
+        body {
+            background-color: #171717;
+            color: #e8dfd0;
+            font-family: Georgia, serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #39332b;
+        }
+
+        header h1 {
+            color: #d6a96c;
+            margin: 0;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 100px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: normal;
+        }
+
+        p {
+            color: #b8ad9c;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .thought {
+            margin-top: 65px;
+            padding: 35px;
+            border: 1px solid #514332;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Lumora.</h1>
+    </header>
+
+    <main>
+        <h2>Um espaço para pensar.</h2>
+
+        <p>
+            Descubra ideias, explore culturas e compartilhe
+            pensamentos que merecem ser ouvidos.
+        </p>
+
+        
+<section class="thought">
+    <h3>Daily Thought</h3>
+
+    {% if thought %}
+        <p>{{ thought.content }}</p>
+        <small>— {{ thought.author }}</small>
+    {% else %}
+        <p>
+            Ainda não temos pensamentos publicados.
+            Seja o primeiro a compartilhar uma ideia!
+        </p>
+    {% endif %}
+</section>
+
