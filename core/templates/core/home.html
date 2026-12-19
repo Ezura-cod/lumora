@@ -28,7 +28,7 @@
 
         main {
             max-width: 850px;
-            margin: 100px auto;
+            margin: 80px auto;
             padding: 20px;
             text-align: center;
         }
@@ -50,6 +50,38 @@
             border: 1px solid #514332;
             border-radius: 8px;
         }
+
+        .posts {
+            margin-top: 80px;
+            text-align: left;
+        }
+
+        .post-card {
+            margin-top: 25px;
+            padding: 25px;
+            border: 1px solid #39332b;
+            border-radius: 8px;
+        }
+
+        .post-card h3 {
+            color: #d6a96c;
+            font-size: 25px;
+            font-weight: normal;
+        }
+
+        .post-card h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .post-card h3 a:hover {
+            color: #e8dfd0;
+        }
+
+        .post-meta {
+            color: #827766;
+            font-size: 14px;
+        }
     </style>
 </head>
 
@@ -67,18 +99,51 @@
             pensamentos que merecem ser ouvidos.
         </p>
 
-        
-<section class="thought">
-    <h3>Daily Thought</h3>
+        <section class="thought">
+            <h3>Daily Thought</h3>
 
-    {% if thought %}
-        <p>{{ thought.content }}</p>
-        <small>— {{ thought.author }}</small>
-    {% else %}
-        <p>
-            Ainda não temos pensamentos publicados.
-            Seja o primeiro a compartilhar uma ideia!
-        </p>
-    {% endif %}
-</section>
+            {% if thought %}
+                <p>{{ thought.content }}</p>
+                <small>— {{ thought.author }}</small>
+            {% else %}
+                <p>
+                    Ainda não temos pensamentos publicados.
+                    Seja o primeiro a compartilhar uma ideia!
+                </p>
+            {% endif %}
+        </section>
 
+        <section class="posts">
+            <h2>Últimas publicações</h2>
+
+            {% for post in posts %}
+                <article class="post-card">
+
+                    <h3>
+                        <a href="{% url 'post_detail' post.id %}">
+                            {{ post.title }}
+                        </a>
+                    </h3>
+
+                    <p>{{ post.content }}</p>
+
+                    <div class="post-meta">
+                        Por {{ post.author.username }}
+                        · {{ post.created_at|date:"d/m/Y" }}
+                    </div>
+
+                </article>
+
+            {% empty %}
+                <p>
+                    Ainda não existem publicações.
+                    Que tal começar uma?
+                </p>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
