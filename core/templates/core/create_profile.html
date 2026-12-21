@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar perfil | Lumora</title>
+
+    <style>
+        body {
+            background-color: #171717;
+            color: #e8dfd0;
+            font-family: Georgia, serif;
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d6a96c;
+            font-size: 36px;
+        }
+
+        p {
+            color: #b8ad9c;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #d6a96c;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background: #242424;
+            color: #e8dfd0;
+            border: 1px solid #39332b;
+            padding: 12px;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #d6a96c;
+            color: #171717;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #e8bd83;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Seu espaço no Lumora</h1>
+
+    <p>
+        Este é o seu espaço pessoal.
+        Compartilhe um pouco sobre quem você é,
+        suas ideias e aquilo que inspira você.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Criar meu perfil</button>
+    </form>
+
+</body>
+</html>
