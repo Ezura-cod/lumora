@@ -1,11 +1,14 @@
 # Create your views here.
 
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
+from django.contrib.auth.models import User
 
-from .models import Thought, Post, Profile
+from .models import Thought, Post, Profile, Follow
 from .forms import ProfileForm
-
 
 def home(request):
     thought = Thought.objects.order_by('-created_at').first()
@@ -59,6 +62,69 @@ def profile_detail(request, username):
         user__username=username
     )
 
+    followers_count = Follow.objects.filter(
+        following=profile.user
+    ).count()
+
+    following_count = Follow.objects.filter(
+        follower=profile.user
+    ).count()
+
+    is_following = False
+
+    if request.user.is_authenticated:
+        is_following = Follow.objects.filter(
+            follower=request.user,
+            following=profile.user
+        ).exists()
+
     return render(request, 'core/profile_detail.html', {
-        'profile': profile
+        'profile': profile,
+        'followers_count': followers_count,
+        'following_count': following_count,
+        'is_following': is_following
+    })
+
+@login_required
+@require_POST
+def toggle_follow(request, username):
+
+    target_user = get_object_or_404(
+        User,
+        username=username
+    )
+
+    if request.user == target_user:
+        return redirect('profile_detail', username=username)
+
+    follow, created = Follow.objects.get_or_create(
+        follower=request.user,
+        following=target_user
+    )
+
+    if not created:
+        follow.delete()
+
+    return redirect('profile_detail', username=username)
+
+def register(request):
+
+    if request.user.is_authenticated:
+        return redirect('home')
+
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            login(request, user)
+
+            return redirect('create_profile')
+
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'core/register.html', {
+        'form': form
     })

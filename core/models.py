@@ -1,8 +1,7 @@
-from django.db import models
-
 # Create your models here.
 
-
+from django.db.models import Q, F
+from django.db import models
 from django.contrib.auth.models import User
 
 
@@ -26,6 +25,10 @@ class Post(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return self.title
+
+
 class Profile(models.Model):
     user = models.OneToOneField(
         User,
@@ -43,6 +46,33 @@ class Profile(models.Model):
     def __str__(self):
         return f'Perfil de {self.user.username}'
 
-    def __str__(self):
-        return self.title
 
+class Follow(models.Model):
+    follower = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='following'
+    )
+
+    following = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='followers'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['follower', 'following'],
+                name='unique_follow'
+            ),
+            models.CheckConstraint(
+                condition=~Q(follower=F('following')),
+                name='prevent_self_follow'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.follower} segue {self.following}'
