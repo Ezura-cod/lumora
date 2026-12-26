@@ -6,6 +6,10 @@ urlpatterns = [
     # Autenticação
     path('accounts/', include('django.contrib.auth.urls')),
     path('register/', views.register, name='register'),
+
+    # Publicações
+    path('post/create/', views.create_post, name='create_post'),
+
     # Página inicial
     path('', views.home, name='home'),
 

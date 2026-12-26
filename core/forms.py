@@ -1,5 +1,6 @@
+
 from django import forms
-from .models import Profile
+from .models import Profile, Post
 
 
 class ProfileForm(forms.ModelForm):
@@ -29,5 +30,25 @@ class ProfileForm(forms.ModelForm):
             'favorite_thinkers': forms.Textarea(attrs={
                 'placeholder': 'Quais pensadores inspiram você?',
                 'rows': 3
+            })
+        }
+
+
+class PostForm(forms.ModelForm):
+
+    class Meta:
+        model = Post
+        fields = [
+            'title',
+            'content'
+        ]
+
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'placeholder': 'Dê um título à sua publicação...'
+            }),
+            'content': forms.Textarea(attrs={
+                'placeholder': 'O que você gostaria de compartilhar?',
+                'rows': 8
             })
         }

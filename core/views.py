@@ -2,13 +2,13 @@
 
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
 from django.contrib.auth.models import User
+from django.shortcuts import render, get_object_or_404, redirect
+from django.views.decorators.http import require_POST
 
 from .models import Thought, Post, Profile, Follow
-from .forms import ProfileForm
+from .forms import ProfileForm, PostForm
 
 def home(request):
     thought = Thought.objects.order_by('-created_at').first()
@@ -29,6 +29,26 @@ def post_detail(request, post_id):
 
     return render(request, 'core/post_detail.html', {
         'post': post
+    })
+
+@login_required
+def create_post(request):
+
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
+            post.save()
+
+            return redirect('post_detail', post_id=post.id)
+
+    else:
+        form = PostForm()
+
+    return render(request, 'core/create_post.html', {
+        'form': form
     })
 
 
