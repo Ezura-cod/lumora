@@ -1,3 +1,4 @@
+
 # Create your views here.
 
 from django.contrib.auth import login
@@ -7,8 +8,9 @@ from django.contrib.auth.models import User
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.decorators.http import require_POST
 
-from .models import Thought, Post, Profile, Follow
-from .forms import ProfileForm, PostForm
+from .models import Thought, Post, Profile, Follow, Comment
+from .forms import ProfileForm, PostForm, CommentForm
+
 
 def home(request):
     thought = Thought.objects.order_by('-created_at').first()
@@ -27,9 +29,46 @@ def post_detail(request, post_id):
         id=post_id
     )
 
+    comments = post.comments.select_related(
+        'author'
+    ).order_by('created_at')
+
+    form = CommentForm()
+
     return render(request, 'core/post_detail.html', {
-        'post': post
+        'post': post,
+        'comments': comments,
+        'form': form
     })
+
+
+@login_required
+@require_POST
+def add_comment(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+
+    form = CommentForm(request.POST)
+
+    if form.is_valid():
+        comment = form.save(commit=False)
+
+        comment.post = post
+        comment.author = request.user
+
+        comment.save()
+
+        return redirect('post_detail', post_id=post.id)
+
+    comments = post.comments.select_related(
+        'author'
+    ).order_by('created_at')
+
+    return render(request, 'core/post_detail.html', {
+        'post': post,
+        'comments': comments,
+        'form': form
+    })
+
 
 @login_required
 def create_post(request):
@@ -105,6 +144,7 @@ def profile_detail(request, username):
         'is_following': is_following
     })
 
+
 @login_required
 @require_POST
 def toggle_follow(request, username):
@@ -126,6 +166,7 @@ def toggle_follow(request, username):
         follow.delete()
 
     return redirect('profile_detail', username=username)
+
 
 def register(request):
 

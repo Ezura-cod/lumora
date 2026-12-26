@@ -1,6 +1,6 @@
 
 from django import forms
-from .models import Profile, Post
+from .models import Profile, Post, Comment
 
 
 class ProfileForm(forms.ModelForm):
@@ -50,5 +50,21 @@ class PostForm(forms.ModelForm):
             'content': forms.Textarea(attrs={
                 'placeholder': 'O que você gostaria de compartilhar?',
                 'rows': 8
+            })
+        }
+
+
+class CommentForm(forms.ModelForm):
+
+    class Meta:
+        model = Comment
+        fields = [
+            'content'
+        ]
+
+        widgets = {
+            'content': forms.Textarea(attrs={
+                'placeholder': 'Compartilhe sua perspectiva...',
+                'rows': 4
             })
         }

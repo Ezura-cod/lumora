@@ -9,12 +9,17 @@ urlpatterns = [
 
     # Publicações
     path('post/create/', views.create_post, name='create_post'),
+    path('posts/<int:post_id>/', views.post_detail, name='post_detail'),
+
+    # Comentários
+    path(
+        'posts/<int:post_id>/comment/',
+        views.add_comment,
+        name='add_comment'
+    ),
 
     # Página inicial
     path('', views.home, name='home'),
-
-    # Publicações
-    path('posts/<int:post_id>/', views.post_detail, name='post_detail'),
 
     # Perfis
     path('create-profile/', views.create_profile, name='create_profile'),

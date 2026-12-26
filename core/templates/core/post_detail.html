@@ -37,6 +37,12 @@
             font-weight: normal;
         }
 
+        h3 {
+            color: #d6a96c;
+            font-weight: normal;
+            font-size: 25px;
+        }
+
         .meta {
             color: #827766;
             font-size: 14px;
@@ -52,6 +58,76 @@
         a {
             color: #d6a96c;
             text-decoration: none;
+        }
+
+        .comments {
+            margin-top: 80px;
+            border-top: 1px solid #39332b;
+            padding-top: 30px;
+        }
+
+        .comment {
+            padding: 20px 0;
+            border-bottom: 1px solid #39332b;
+        }
+
+        .comment-meta {
+            color: #827766;
+            font-size: 13px;
+        }
+
+        .comment-content {
+            color: #b8ad9c;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 110px;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #202020;
+            border: 1px solid #39332b;
+            color: #e8dfd0;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #d6a96c;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 22px;
+            background-color: #d6a96c;
+            color: #171717;
+            border: none;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e5bd85;
+        }
+
+        .comment-form {
+            margin-top: 35px;
+        }
+
+        .login-message {
+            margin-top: 30px;
+            color: #b8ad9c;
+            line-height: 1.7;
+        }
+
+        .errorlist {
+            color: #d98c79;
         }
     </style>
 </head>
@@ -73,8 +149,70 @@
         </div>
 
         <div class="content">
-            {{ post.content }}
+            {{ post.content|linebreaks }}
         </div>
+
+        <section class="comments">
+
+            <h3>Conversas</h3>
+
+            {% for comment in comments %}
+                <article class="comment">
+
+                    <div class="comment-meta">
+                        <a href="{% url 'profile_detail' comment.author.username %}">
+                            {{ comment.author.username }}
+                        </a>
+                        · {{ comment.created_at|date:"d/m/Y às H:i" }}
+                    </div>
+
+                    <div class="comment-content">
+                        {{ comment.content|linebreaks }}
+                    </div>
+
+                </article>
+            {% empty %}
+                <p class="comment-content">
+                    Ainda não há comentários. Que tal iniciar a conversa?
+                </p>
+            {% endfor %}
+
+            {% if user.is_authenticated %}
+
+                <div class="comment-form">
+
+                    <h3>Compartilhe sua perspectiva</h3>
+
+                    <form method="POST" action="{% url 'add_comment' post.id %}">
+                        {% csrf_token %}
+
+                        {{ form.non_field_errors }}
+                        {{ form.content.errors }}
+                        {{ form.content }}
+
+                        <button type="submit">
+                            Publicar comentário
+                        </button>
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <p class="login-message">
+                    Deseja participar da conversa?
+                    <a href="{% url 'login' %}?next={{ request.path }}">
+                        Entre na sua conta
+                    </a>
+                    ou
+                    <a href="{% url 'register' %}">crie uma conta</a>
+                    para comentar.
+                </p>
+
+            {% endif %}
+
+        </section>
+
     </main>
 
 </body>
